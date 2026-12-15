@@ -1,0 +1,1215 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODEX – Coding lernen</title>
+
+<style>
+:root {
+  --bg:#080d19;
+  --panel:#101a2d;
+  --panel2:#14213a;
+  --blue:#3985ff;
+  --cyan:#35d5e8;
+  --text:#f2f6ff;
+  --muted:#91a1bb;
+  --green:#35d399;
+  --red:#ff667d;
+  --border:#263653;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+.layout {display:flex;min-height:100vh}
+.sidebar {
+  width:245px;
+  background:#0c1425;
+  border-right:1px solid var(--border);
+  padding:25px 17px;
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:5;
+}
+.logo {
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:2px;
+  margin:8px 10px 35px;
+}
+.logo span {color:var(--blue)}
+.nav-title {
+  color:#657895;
+  font-size:11px;
+  font-weight:bold;
+  margin:25px 12px 10px;
+  letter-spacing:1.5px;
+}
+.nav button {
+  display:block;
+  width:100%;
+  text-align:left;
+  color:#aab8ce;
+  background:transparent;
+  border:0;
+  border-radius:10px;
+  padding:13px;
+  margin:4px 0;
+  transition:.2s;
+}
+.nav button:hover,.nav button.active {
+  background:#192b49;
+  color:white;
+}
+.nav button.active {border-left:3px solid var(--blue)}
+.profile {
+  position:absolute;
+  bottom:20px;
+  left:17px;
+  right:17px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:13px;
+}
+.profile small {color:var(--muted)}
+.main {
+  margin-left:245px;
+  width:calc(100% - 245px);
+  padding:30px 38px 80px;
+  max-width:1600px;
+}
+.topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:30px;
+  gap:15px;
+}
+h1 {font-size:30px;margin:0 0 8px}
+h2 {font-size:22px;margin:0 0 16px}
+h3 {font-size:17px;margin:0 0 10px}
+p {line-height:1.65;color:#bdc9dc}
+.muted {color:var(--muted)}
+.level {
+  background:#172a49;
+  border:1px solid #29456f;
+  border-radius:12px;
+  padding:11px 15px;
+  color:#bcd5ff;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:17px;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:21px;
+  min-width:0;
+}
+.card:hover {border-color:#4269a5}
+.hero {
+  background:linear-gradient(115deg,#142c53,#10213b 65%,#102d42);
+  border:1px solid #294c7b;
+  border-radius:20px;
+  padding:30px;
+  margin-bottom:23px;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after {
+  content:"</>";
+  position:absolute;
+  right:30px;
+  top:20px;
+  font-size:95px;
+  font-weight:900;
+  color:#ffffff12;
+}
+.hero p {max-width:650px}
+.btn {
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:12px 17px;
+  border-radius:10px;
+  font-weight:bold;
+  margin:5px 5px 5px 0;
+}
+.btn:hover {filter:brightness(1.15)}
+.btn.secondary {
+  background:#1b2b47;
+  border:1px solid #344d70;
+}
+.btn.green {background:#159c70}
+.btn.red {background:#c9445e}
+.stat {
+  font-size:28px;
+  font-weight:900;
+  margin:9px 0;
+}
+.progress {
+  height:9px;
+  background:#263650;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+.progress div {
+  height:100%;
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  width:0%;
+}
+.course-icon {
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  font-size:24px;
+  background:#1b3153;
+  margin-bottom:15px;
+}
+.course-card {cursor:pointer}
+.course-card:hover {transform:translateY(-3px)}
+.course-card {transition:.2s}
+.tag {
+  display:inline-block;
+  background:#1b3151;
+  color:#9dc2ff;
+  padding:5px 9px;
+  border-radius:7px;
+  font-size:12px;
+  margin:3px;
+}
+.lesson-list {display:grid;gap:10px}
+.lesson-item {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:#111e33;
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:12px;
+  cursor:pointer;
+}
+.lesson-item:hover {border-color:var(--blue)}
+.lesson-item small {color:var(--muted)}
+.lesson-item.done {border-color:#247d65}
+.lesson-content {
+  max-width:950px;
+}
+.lesson-box {
+  background:#111e33;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:22px;
+  margin:17px 0;
+}
+.lesson-box h3 {color:#b6d2ff}
+.code {
+  background:#060b14;
+  border:1px solid #26344c;
+  border-radius:11px;
+  padding:17px;
+  overflow:auto;
+  color:#a9d8ff;
+  white-space:pre-wrap;
+  line-height:1.7;
+  font-family:Consolas,monospace;
+}
+.answer {
+  background:#111e33;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:13px;
+  margin:9px 0;
+  cursor:pointer;
+}
+.answer:hover {border-color:var(--blue)}
+.answer.selected {border-color:var(--blue);background:#193257}
+.feedback {
+  padding:13px;
+  border-radius:10px;
+  margin-top:12px;
+  display:none;
+}
+.feedback.good {display:block;background:#103b32;color:#8ff0ca}
+.feedback.bad {display:block;background:#421d2a;color:#ffb5c1}
+textarea {
+  width:100%;
+  min-height:180px;
+  resize:vertical;
+  background:#060b14;
+  color:#bfe0ff;
+  border:1px solid #344761;
+  border-radius:10px;
+  padding:15px;
+  font-family:Consolas,monospace;
+  line-height:1.6;
+}
+input,select {
+  background:#0b1425;
+  color:white;
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:9px;
+}
+iframe {
+  width:100%;
+  height:280px;
+  background:white;
+  border:0;
+  border-radius:10px;
+}
+.page {display:none}
+.page.active {display:block}
+.lesson-view {display:none}
+.lesson-view.active {display:block}
+.setting-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+.badge {
+  display:inline-block;
+  padding:10px;
+  border-radius:10px;
+  background:#172c4d;
+  margin:5px;
+}
+.mobile-menu {display:none}
+.footer {
+  position:fixed;
+  bottom:10px;
+  right:20px;
+  color:#6f8db8;
+  font-weight:bold;
+  letter-spacing:3px;
+  font-size:12px;
+  pointer-events:none;
+}
+@media(max-width:950px) {
+  .sidebar {width:190px}
+  .main {margin-left:190px;width:calc(100% - 190px);padding:22px}
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px) {
+  .sidebar {display:none}
+  .main {margin:0;width:100%;padding:18px}
+  .grid {grid-template-columns:1fr}
+  .topbar {align-items:flex-start}
+  h1 {font-size:24px}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="logo">CODE<span>X</span></div>
+
+  <div class="nav-title">LERNEN</div>
+  <div class="nav">
+    <button class="active" onclick="showPage('dashboard',this)">⌂ Dashboard</button>
+    <button onclick="showPage('courses',this)">▤ Kurse</button>
+    <button onclick="showPage('practice',this)">⌨ Code-Labor</button>
+    <button onclick="showPage('quiz',this)">✎ Quiz</button>
+  </div>
+
+  <div class="nav-title">MEIN KONTO</div>
+  <div class="nav">
+    <button onclick="showPage('progress',this)">◉ Fortschritt</button>
+    <button onclick="showPage('settings',this)">⚙ Einstellungen</button>
+  </div>
+
+  <div class="profile">
+    <strong>Mein Lernprofil</strong><br>
+    <small id="profileLevel">Anfänger</small>
+    <div class="progress"><div id="sideProgress"></div></div>
+    <small><span id="sideXP">0</span> XP gesammelt</small>
+  </div>
+</aside>
+
+<main class="main">
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+  <div class="topbar">
+    <div>
+      <h1>Willkommen bei CODEX 👋</h1>
+      <p class="muted">Dein Weg vom Anfänger zum Programmierer.</p>
+    </div>
+    <div class="level">⭐ Level <span id="level">1</span></div>
+  </div>
+
+  <div class="hero">
+    <span class="tag">DEIN CODING-ABENTEUER</span>
+    <h1>Schreib deinen ersten Code.</h1>
+    <p>Lerne HTML, CSS, JavaScript, GitHub und Vercel. Mit verständlichen Erklärungen, Aufgaben und praktischen Übungen.</p>
+    <button class="btn" onclick="showPage('courses')">Jetzt lernen →</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <span class="muted">Gesammelte Erfahrung</span>
+      <div class="stat"><span id="xp">0</span> XP</div>
+      <small class="muted">Durch Aufgaben und Lektionen</small>
+    </div>
+    <div class="card">
+      <span class="muted">Abgeschlossene Lektionen</span>
+      <div class="stat" id="completed">0</div>
+      <small class="muted">Du machst Fortschritte!</small>
+    </div>
+    <div class="card">
+      <span class="muted">Dein Lernfortschritt</span>
+      <div class="stat"><span id="percent">0</span>%</div>
+      <div class="progress"><div id="mainProgress"></div></div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:30px">Deine Lernbereiche</h2>
+  <div class="grid" id="dashboardCourses"></div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>💡 Tipp des Tages</h2>
+    <p id="dailyTip">Du musst nicht alles auf einmal lernen. Kleine Schritte bringen dich weiter!</p>
+  </div>
+</section>
+
+<!-- KURSE -->
+<section class="page" id="courses">
+  <div class="topbar">
+    <div>
+      <h1>Alle Kurse</h1>
+      <p>Wähle ein Thema und starte deine nächste Lektion.</p>
+    </div>
+  </div>
+  <div class="grid" id="courseGrid"></div>
+</section>
+
+<!-- LEKTIONEN -->
+<section class="page" id="courseDetail">
+  <button class="btn secondary" onclick="showPage('courses')">← Zurück zu den Kursen</button>
+  <div style="margin-top:20px">
+    <h1 id="courseTitle">Kurs</h1>
+    <p id="courseDescription"></p>
+  </div>
+  <div class="lesson-list" id="lessonList"></div>
+</section>
+
+<!-- LEKTION -->
+<section class="page" id="lessonPage">
+  <button class="btn secondary" onclick="backToCourse()">← Zurück zum Kurs</button>
+  <div class="lesson-content">
+    <div style="margin-top:25px">
+      <span class="tag" id="lessonTag">HTML</span>
+      <h1 id="lessonTitle">Lektion</h1>
+      <p id="lessonSubtitle"></p>
+    </div>
+
+    <div class="lesson-box">
+      <h3>📘 Erklärung</h3>
+      <p id="lessonExplanation"></p>
+    </div>
+
+    <div class="lesson-box">
+      <h3>🧠 Das musst du wissen</h3>
+      <p id="lessonDetails"></p>
+    </div>
+
+    <div class="lesson-box">
+      <h3>💻 Beispiel</h3>
+      <div class="code" id="lessonCode"></div>
+      <p id="lessonCodeExplanation"></p>
+    </div>
+
+    <div class="lesson-box">
+      <h3>🎯 Deine Aufgabe</h3>
+      <p id="lessonTask"></p>
+      <textarea id="lessonInput" placeholder="Schreibe hier deinen Code oder deine Antwort..."></textarea>
+      <button class="btn" onclick="checkLesson()">Antwort prüfen</button>
+      <button class="btn secondary" onclick="showSolution()">Lösung anzeigen</button>
+      <div class="feedback" id="lessonFeedback"></div>
+      <div id="lessonSolution" style="display:none;margin-top:15px">
+        <h3>Musterlösung</h3>
+        <div class="code" id="solutionCode"></div>
+        <p id="solutionExplanation"></p>
+      </div>
+    </div>
+
+    <button class="btn green" onclick="completeLesson()">Lektion abschließen ✓</button>
+  </div>
+</section>
+
+<!-- CODE LAB -->
+<section class="page" id="practice">
+  <h1>Code-Labor ⌨</h1>
+  <p>Hier kannst du selbst programmieren und das Ergebnis direkt sehen.</p>
+
+  <div class="card">
+    <h3>Dein HTML-Code</h3>
+    <textarea id="editorHTML"><h1>Hallo Welt!</h1>
+<p>Ich lerne programmieren.</p>
+<button onclick="alert('Du hast es geschafft!')">Klick mich</button></textarea>
+
+    <h3 style="margin-top:20px">Dein CSS-Code</h3>
+    <textarea id="editorCSS">body {
+  font-family: Arial;
+  background: #eaf2ff;
+  text-align: center;
+  padding: 40px;
+}
+h1 {
+  color: royalblue;
+}</textarea>
+
+    <h3 style="margin-top:20px">Dein JavaScript-Code</h3>
+    <textarea id="editorJS">console.log("Hallo CODEX!");
+</textarea>
+
+    <button class="btn" onclick="runCode()">▶ Code ausführen</button>
+    <button class="btn secondary" onclick="resetCode()">Zurücksetzen</button>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>Live-Vorschau</h2>
+    <iframe id="preview"></iframe>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h3>Was passiert hier?</h3>
+    <p>HTML erstellt die Elemente deiner Seite. CSS gestaltet sie. JavaScript macht sie interaktiv.</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="page" id="quiz">
+  <h1>Wissens-Quiz 🧩</h1>
+  <p>Teste, was du bereits gelernt hast.</p>
+  <div class="card" id="quizCard">
+    <span class="tag" id="quizNumber">Frage 1</span>
+    <h2 id="question">Was macht HTML?</h2>
+    <div id="answers"></div>
+    <div class="feedback" id="quizFeedback"></div>
+    <button class="btn" id="nextQuestion" onclick="nextQuiz()" style="display:none">Nächste Frage →</button>
+  </div>
+</section>
+
+<!-- FORTSCHRITT -->
+<section class="page" id="progress">
+  <h1>Dein Fortschritt 📈</h1>
+  <p>Hier siehst du, was du schon geschafft hast.</p>
+  <div class="grid">
+    <div class="card">
+      <span class="muted">XP</span>
+      <div class="stat" id="progressXP">0</div>
+    </div>
+    <div class="card">
+      <span class="muted">Level</span>
+      <div class="stat" id="progressLevel">1</div>
+    </div>
+    <div class="card">
+      <span class="muted">Lektionen</span>
+      <div class="stat" id="progressLessons">0</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>Deine Abzeichen</h2>
+    <div id="badges"></div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h2>Kursfortschritt</h2>
+    <div id="courseProgress"></div>
+  </div>
+</section>
+
+<!-- EINSTELLUNGEN -->
+<section class="page" id="settings">
+  <h1>Einstellungen ⚙</h1>
+  <p>Stelle CODEX auf dich ein.</p>
+
+  <div class="card">
+    <div class="setting-row">
+      <div>
+        <strong>Dein Wissensstand</strong>
+        <p class="muted">Wie viel weißt du bereits über Programmieren?</p>
+      </div>
+      <select id="knowledge" onchange="saveSettings()">
+        <option value="Anfänger">Kompletter Anfänger</option>
+        <option value="Grundlagen">Ich kenne die Grundlagen</option>
+        <option value="Fortgeschritten">Ich kann schon programmieren</option>
+      </select>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <strong>Dein Anzeigename</strong>
+        <p class="muted">Wird in deinem Lernprofil angezeigt.</p>
+      </div>
+      <input id="username" placeholder="Dein Name" onchange="saveSettings()">
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <strong>Fortschritt zurücksetzen</strong>
+        <p class="muted">Achtung: Deine XP und Lektionen werden gelöscht.</p>
+      </div>
+      <button class="btn red" onclick="resetProgress()">Zurücksetzen</button>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="footer">N1XR</div>
+
+<script>
+/* =========================================
+   CODEX – LERNPLATTFORM
+   ========================================= */
+
+const courses = [
+{
+ id:"html",
+ title:"HTML",
+ icon:"🌐",
+ color:"HTML",
+ description:"Lerne, wie Webseiten aufgebaut werden.",
+ level:"Einsteiger",
+ lessons:[
+  {
+   title:"Was ist HTML?",
+   subtitle:"Die Grundlage jeder Webseite",
+   explanation:"HTML steht für HyperText Markup Language. Damit beschreibst du den Inhalt einer Webseite. Du legst beispielsweise fest, wo Überschriften, Texte, Bilder und Links stehen. HTML ist keine Programmiersprache im klassischen Sinn, sondern eine Auszeichnungssprache.",
+   details:"Ein HTML-Element besteht meistens aus einem Start-Tag, Inhalt und einem End-Tag. Tags stehen in spitzen Klammern. Beispiel: <p>Hallo</p>. Das p steht für paragraph, also Absatz.",
+   code:"<h1>Meine Webseite</h1>\n<p>Das ist mein erster Text.</p>",
+   codeExplanation:"h1 erstellt eine große Hauptüberschrift. p erstellt einen normalen Textabsatz.",
+   task:"Schreibe eine Überschrift mit dem Text Hallo CODEX und darunter einen Absatz mit dem Text Ich lerne HTML.",
+   solution:"<h1>Hallo CODEX</h1>\n<p>Ich lerne HTML.</p>",
+   solutionExplanation:"Die Überschrift steht im h1-Element. Der Absatz steht im p-Element.",
+   keywords:["h1","Hallo CODEX","p","Ich lerne HTML"]
+  },
+  {
+   title:"Überschriften",
+   subtitle:"Texte sinnvoll strukturieren",
+   explanation:"Mit HTML kannst du Überschriften erstellen. Es gibt sechs Größen: h1 bis h6. h1 ist die wichtigste Überschrift. h6 ist die kleinste.",
+   details:"Nutze h1 normalerweise für den Haupttitel einer Seite. Unterüberschriften bekommen h2 oder h3. Die Reihenfolge hilft auch Suchmaschinen und Menschen, deine Seite zu verstehen.",
+   code:"<h1>Meine Seite</h1>\n<h2>Über mich</h2>\n<h3>Meine Hobbys</h3>",
+   codeExplanation:"Die Überschriften bilden eine klare Struktur.",
+   task:"Erstelle eine h1-Überschrift mit dem Text Meine Schule und eine h2-Überschrift mit dem Text Meine Klasse.",
+   solution:"<h1>Meine Schule</h1>\n<h2>Meine Klasse</h2>",
+   solutionExplanation:"h1 ist die Hauptüberschrift und h2 die Unterüberschrift.",
+   keywords:["h1","Meine Schule","h2","Meine Klasse"]
+  },
+  {
+   title:"Absätze und Zeilenumbrüche",
+   subtitle:"Normale Texte schreiben",
+   explanation:"Das p-Element steht für einen Absatz. Es eignet sich für normale Texte. Mit br kannst du innerhalb eines Textes einen Zeilenumbruch machen.",
+   details:"Ein Absatz ist ein eigener Textblock. br hat kein normales schließendes Tag. Verwende Absätze statt viele br-Tags hintereinander.",
+   code:"<p>Hallo!</p>\n<p>Willkommen auf meiner Seite.</p>\n<p>Zeile eins<br>Zeile zwei</p>",
+   codeExplanation:"Jeder p-Block ist ein eigener Absatz. br beginnt eine neue Zeile.",
+   task:"Schreibe zwei Absätze: Ich heiße Alex. und Ich lerne Programmieren.",
+   solution:"<p>Ich heiße Alex.</p>\n<p>Ich lerne Programmieren.</p>",
+   solutionExplanation:"Jeder Text steht in einem eigenen p-Element.",
+   keywords:["p","Ich heiße Alex","Ich lerne Programmieren"]
+  },
+  {
+   title:"Links erstellen",
+   subtitle:"Andere Seiten öffnen",
+   explanation:"Mit dem a-Element erstellst du einen Link. Das Attribut href bestimmt, wohin der Link führt.",
+   details:"Ein Attribut liefert zusätzliche Informationen. href ist ein Attribut des a-Tags. Der sichtbare Text steht zwischen Start- und End-Tag.",
+   code:'<a href="https://www.wikipedia.org">Wikipedia öffnen</a>',
+   codeExplanation:"Wenn jemand auf Wikipedia öffnen klickt, wird die angegebene Adresse geöffnet.",
+   task:"Erstelle einen Link zu https://www.google.com mit dem Text Google.",
+   solution:'<a href="https://www.google.com">Google</a>',
+   solutionExplanation:"Die Adresse steht im href-Attribut.",
+   keywords:["a","href","google.com","Google"]
+  },
+  {
+   title:"Bilder einfügen",
+   subtitle:"Bilder auf deiner Seite",
+   explanation:"Mit img kannst du ein Bild einfügen. src gibt die Bildadresse an. alt beschreibt das Bild als Text.",
+   details:"Das alt-Attribut ist wichtig, wenn ein Bild nicht geladen werden kann oder jemand einen Screenreader verwendet. img hat kein normales End-Tag.",
+   code:'<img src="bild.jpg" alt="Ein schönes Bild">',
+   codeExplanation:"Der Browser versucht, die Datei bild.jpg anzuzeigen.",
+   task:"Schreibe ein img-Element mit src='foto.png' und alt='Mein Foto'.",
+   solution:'<img src="foto.png" alt="Mein Foto">',
+   solutionExplanation:"src enthält den Dateinamen und alt die Beschreibung.",
+   keywords:["img","src","foto.png","alt","Mein Foto"]
+  }
+ ]
+},
+{
+ id:"css",
+ title:"CSS",
+ icon:"🎨",
+ description:"Gestalte Webseiten mit Farben, Abständen und Layouts.",
+ level:"Einsteiger",
+ lessons:[
+  {
+   title:"Was ist CSS?",
+   subtitle:"Das Design deiner Webseite",
+   explanation:"CSS steht für Cascading Style Sheets. Mit CSS bestimmst du, wie HTML-Elemente aussehen. Du kannst Farben, Schriftgrößen, Abstände und vieles mehr einstellen.",
+   details:"Eine CSS-Regel besteht aus einem Selektor und einem Block mit Eigenschaften. Der Selektor bestimmt, welches Element gestaltet wird.",
+   code:"h1 {\n  color: blue;\n  font-size: 32px;\n}",
+   codeExplanation:"Alle h1-Überschriften werden blau und 32 Pixel groß.",
+   task:"Schreibe eine CSS-Regel für p. Die Textfarbe soll red sein.",
+   solution:"p {\n  color: red;\n}",
+   solutionExplanation:"Der Selektor p wählt alle Absätze aus.",
+   keywords:["p","color","red"]
+  },
+  {
+   title:"Hintergrundfarben",
+   subtitle:"Gib deiner Seite Farbe",
+   explanation:"Mit background-color legst du die Hintergrundfarbe eines Elements fest. Du kannst Farbnamen, RGB-Werte oder Hex-Codes verwenden.",
+   details:"Beispiele: red, blue, #ffffff oder rgb(255,0,0). Der Hex-Code #ffffff steht für Weiß.",
+   code:"body {\n  background-color: lightblue;\n}",
+   codeExplanation:"Die gesamte Seite bekommt einen hellblauen Hintergrund.",
+   task:"Erstelle eine CSS-Regel für body mit einem schwarzen Hintergrund.",
+   solution:"body {\n  background-color: black;\n}",
+   solutionExplanation:"background-color bestimmt die Hintergrundfarbe.",
+   keywords:["body","background-color","black"]
+  },
+  {
+   title:"Schrift gestalten",
+   subtitle:"Schriftgröße und Schriftart",
+   explanation:"Mit CSS kannst du Schriftarten und Schriftgrößen einstellen. font-size verändert die Größe. font-family bestimmt die Schriftart.",
+   details:"Pixel (px) sind eine häufige Einheit. Du kannst zum Beispiel 18px oder 30px verwenden.",
+   code:"p {\n  font-size: 18px;\n  font-family: Arial;\n}",
+   codeExplanation:"Der Absatz wird 18 Pixel groß und verwendet Arial.",
+   task:"Stelle die Schriftgröße für h1 auf 40px.",
+   solution:"h1 {\n  font-size: 40px;\n}",
+   solutionExplanation:"font-size bestimmt die Textgröße.",
+   keywords:["h1","font-size","40px"]
+  },
+  {
+   title:"Abstände",
+   subtitle:"Margin und Padding",
+   explanation:"margin erzeugt Abstand außerhalb eines Elements. padding erzeugt Abstand innerhalb eines Elements, zwischen Inhalt und Rand.",
+   details:"Wenn eine Box mehr Platz um ihren Text haben soll, verwendest du padding. Wenn die Box Abstand zu anderen Elementen braucht, verwendest du margin.",
+   code:".box {\n  margin: 20px;\n  padding: 15px;\n}",
+   codeExplanation:"Die Box bekommt außen 20 Pixel und innen 15 Pixel Abstand.",
+   task:"Erstelle eine Klasse .karte mit padding: 25px.",
+   solution:".karte {\n  padding: 25px;\n}",
+   solutionExplanation:"Der Punkt vor karte wählt eine CSS-Klasse aus.",
+   keywords:[".karte","padding","25px"]
+  },
+  {
+   title:"Abgerundete Ecken",
+   subtitle:"Moderne Karten und Buttons",
+   explanation:"Mit border-radius rundest du die Ecken eines Elements ab. Kleine Werte sorgen für leichte Rundungen. Große Werte für stark abgerundete Formen.",
+   details:"Du kannst border-radius auf Karten, Bildern, Buttons und vielen anderen Elementen verwenden.",
+   code:".karte {\n  border-radius: 15px;\n}",
+   codeExplanation:"Die Ecken der Karte werden abgerundet.",
+   task:"Schreibe eine CSS-Regel für .button mit border-radius: 10px.",
+   solution:".button {\n  border-radius: 10px;\n}",
+   solutionExplanation:"Der Wert 10px bestimmt die Stärke der Rundung.",
+   keywords:[".button","border-radius","10px"]
+  }
+ ]
+},
+{
+ id:"javascript",
+ title:"JavaScript",
+ icon:"⚡",
+ description:"Mache Webseiten interaktiv und lebendig.",
+ level:"Einsteiger",
+ lessons:[
+  {
+   title:"Was ist JavaScript?",
+   subtitle:"Programmieren im Browser",
+   explanation:"JavaScript ist eine Programmiersprache. Damit kannst du Webseiten interaktiv machen. Zum Beispiel können Buttons reagieren, Inhalte verändert oder kleine Spiele programmiert werden.",
+   details:"HTML ist die Struktur, CSS ist das Aussehen und JavaScript ist das Verhalten einer Webseite.",
+   code:'alert("Hallo Welt!");',
+   codeExplanation:"alert öffnet ein kleines Hinweisfenster mit dem Text Hallo Welt!",
+   task:'Schreibe einen alert-Befehl mit dem Text Ich lerne JavaScript.',
+   solution:'alert("Ich lerne JavaScript!");',
+   solutionExplanation:"Der Text steht in Anführungszeichen innerhalb der Klammern.",
+   keywords:["alert","Ich lerne JavaScript"]
+  },
+  {
+   title:"Variablen",
+   subtitle:"Informationen speichern",
+   explanation:"Eine Variable ist wie eine beschriftete Box. Darin kannst du Informationen speichern. Mit let kannst du eine Variable erstellen.",
+   details:"Beispiel: let name = 'Alex'; speichert den Text Alex in der Variable name. Mit console.log(name) kannst du den Inhalt ausgeben.",
+   code:'let name = "Alex";\nconsole.log(name);',
+   codeExplanation:"Die Variable name speichert Alex. console.log gibt den Wert in der Konsole aus.",
+   task:'Erstelle eine Variable namens stadt und speichere den Text Berlin darin.',
+   solution:'let stadt = "Berlin";',
+   solutionExplanation:"Mit let wird die Variable erstellt.",
+   keywords:["let","stadt","Berlin"]
+  },
+  {
+   title:"Zahlen und Rechnen",
+   subtitle:"Mit JavaScript rechnen",
+   explanation:"JavaScript kann mit Zahlen rechnen. Plus ist +, Minus ist -, Mal ist * und Geteilt ist /.",
+   details:"Du kannst das Ergebnis in einer Variablen speichern. Beispiel: let ergebnis = 5 + 3; speichert 8.",
+   code:"let ergebnis = 10 + 5;\nconsole.log(ergebnis);",
+   codeExplanation:"Die Rechnung ergibt 15.",
+   task:"Berechne 20 + 30 und speichere das Ergebnis in einer Variable namens summe.",
+   solution:"let summe = 20 + 30;",
+   solutionExplanation:"Der Plus-Operator addiert die beiden Zahlen.",
+   keywords:["let","summe","20","30","+"]
+  },
+  {
+   title:"Funktionen",
+   subtitle:"Code wiederverwenden",
+   explanation:"Eine Funktion ist ein benannter Codeblock. Du kannst ihn später aufrufen. So musst du denselben Code nicht immer wieder schreiben.",
+   details:"Mit function sagst du JavaScript, dass eine Funktion beginnt. Der Funktionsname folgt danach. Die runden Klammern gehören dazu.",
+   code:'function begruessung() {\n  alert("Hallo!");\n}\nbegruessung();',
+   codeExplanation:"Zuerst wird die Funktion erstellt. Danach wird sie aufgerufen.",
+   task:"Erstelle eine Funktion namens start mit einer console.log-Ausgabe.",
+   solution:'function start() {\n  console.log("Start");\n}',
+   solutionExplanation:"Der Code innerhalb der geschweiften Klammern gehört zur Funktion.",
+   keywords:["function","start","console.log"]
+  },
+  {
+   title:"Bedingungen",
+   subtitle:"Wenn etwas passiert...",
+   explanation:"Mit if kannst du prüfen, ob eine Bedingung wahr ist. Nur wenn sie stimmt, wird der Code innerhalb des Blocks ausgeführt.",
+   details:"Ein Vergleich wie alter >= 18 prüft, ob alter mindestens 18 ist. else kann einen alternativen Fall beschreiben.",
+   code:"let punkte = 80;\nif (punkte >= 50) {\n  console.log('Bestanden');\n} else {\n  console.log('Nicht bestanden');\n}",
+   codeExplanation:"Bei mindestens 50 Punkten wird Bestanden ausgegeben.",
+   task:"Schreibe eine if-Bedingung, die prüft, ob zahl größer als 10 ist.",
+   solution:"if (zahl > 10) {\n  console.log('Groß');\n}",
+   solutionExplanation:"Das Zeichen > bedeutet größer als.",
+   keywords:["if","zahl","10",">"]
+  }
+ ]
+},
+{
+ id:"github",
+ title:"GitHub",
+ icon:"🐙",
+ description:"Speichere deinen Code und arbeite an Projekten.",
+ level:"Einsteiger",
+ lessons:[
+  {
+   title:"Was ist GitHub?",
+   subtitle:"Deine Projekte online speichern",
+   explanation:"GitHub ist eine Plattform, auf der Entwickler ihren Code speichern und verwalten können. Du kannst Projekte öffentlich oder privat ablegen.",
+   details:"Ein Repository ist ein Projektordner auf GitHub. Darin liegen deine Dateien, zum Beispiel index.html, style.css und script.js.",
+   code:"MeinProjekt/\n  index.html\n  style.css\n  script.js",
+   codeExplanation:"So könnte die Ordnerstruktur einer kleinen Webseite aussehen.",
+   task:"Wie heißt der Projektordner bei GitHub?",
+   solution:"Repository",
+   solutionExplanation:"Ein Repository enthält die Dateien und den Verlauf deines Projekts.",
+   keywords:["repository"]
+  },
+  {
+   title:"Ein Repository erstellen",
+   subtitle:"Dein erstes Projekt",
+   explanation:"Um ein Projekt auf GitHub zu speichern, erstellst du ein Repository. Du gibst ihm einen Namen und entscheidest, ob es öffentlich oder privat sein soll.",
+   details:"Ein öffentliches Repository kann grundsätzlich von anderen angesehen werden. Ein privates Repository ist nur für berechtigte Personen sichtbar.",
+   code:"Repository name: meine-webseite\nVisibility: Public oder Private",
+   codeExplanation:"Der Name sollte kurz und verständlich sein.",
+   task:"Wie nennt man ein Projekt auf GitHub?",
+   solution:"Repository",
+   solutionExplanation:"Ein Repository ist der Speicherort deines Projekts.",
+   keywords:["repository"]
+  },
+  {
+   title:"Dateien hochladen",
+   subtitle:"Deinen Code zu GitHub bringen",
+   explanation:"Du kannst Dateien direkt über die GitHub-Webseite hochladen. Öffne dein Repository und nutze die Upload-Funktion.",
+   details:"Für eine einfache Webseite reicht oft eine index.html. Später kannst du CSS- und JavaScript-Dateien hinzufügen.",
+   code:"index.html\nstyle.css\nscript.js",
+   codeExplanation:"Diese drei Dateien reichen für viele kleine Webseiten.",
+   task:"Wie heißt die typische Startdatei einer HTML-Webseite?",
+   solution:"index.html",
+   solutionExplanation:"Viele Webserver suchen automatisch nach index.html.",
+   keywords:["index.html"]
+  },
+  {
+   title:"Commits verstehen",
+   subtitle:"Änderungen speichern",
+   explanation:"Ein Commit ist eine gespeicherte Änderung an deinem Projekt. Du kannst dazu eine kurze Nachricht schreiben.",
+   details:"Beispiel für eine Commit-Nachricht: Erste Webseite erstellt. So kannst du später erkennen, was du geändert hast.",
+   code:"Commit message:\nErste Webseite erstellt",
+   codeExplanation:"Die Nachricht beschreibt die Änderung.",
+   task:"Wie nennt man eine gespeicherte Änderung bei Git?",
+   solution:"Commit",
+   solutionExplanation:"Ein Commit speichert einen bestimmten Stand deines Projekts.",
+   keywords:["commit"]
+  },
+  {
+   title:"README erstellen",
+   subtitle:"Dein Projekt erklären",
+   explanation:"Eine README-Datei erklärt, worum es in deinem Projekt geht. Sie kann Informationen, Anleitungen und Bilder enthalten.",
+   details:"Auf GitHub wird eine README.md oft direkt auf der Projektseite angezeigt. Markdown macht einfache Formatierungen möglich.",
+   code:"# Meine Webseite\n\nDas ist mein erstes Projekt.",
+   codeExplanation:"Ein # erstellt in Markdown eine Überschrift.",
+   task:"Wie heißt die typische Erklärdatei eines GitHub-Projekts?",
+   solution:"README.md",
+   solutionExplanation:"README-Dateien erklären anderen dein Projekt.",
+   keywords:["readme.md","readme"]
+  }
+ ]
+},
+{
+ id:"vercel",
+ title:"Vercel",
+ icon:"▲",
+ description:"Veröffentliche deine Webseite im Internet.",
+ level:"Einsteiger",
+ lessons:[
+  {
+   title:"Was ist Vercel?",
+   subtitle:"Deine Webseite veröffentlichen",
+   explanation:"Vercel ist eine Plattform, mit der du Webseiten online veröffentlichen kannst. Du kannst ein GitHub-Projekt verbinden und daraus eine erreichbare Webseite machen.",
+   details:"Deployment bedeutet, dass dein Projekt veröffentlicht wird. Danach kannst du es über eine Webadresse aufrufen.",
+   code:"Dein Projekt → GitHub → Vercel → Webseite online",
+   codeExplanation:"GitHub speichert deinen Code. Vercel veröffentlicht ihn.",
+   task:"Wie nennt man das Veröffentlichen einer Webseite?",
+   solution:"Deployment",
+   solutionExplanation:"Deployment bedeutet, dass eine Anwendung bereitgestellt wird.",
+   keywords:["deployment"]
+  },
+  {
+   title:"GitHub verbinden",
+   subtitle:"Dein Projekt importieren",
+   explanation:"Bei Vercel kannst du dich mit GitHub anmelden. Danach kannst du ein Repository auswählen, das veröffentlicht werden soll.",
+   details:"Wenn du dein Repository auswählst, erkennt Vercel häufig automatisch, wie dein Projekt aufgebaut ist.",
+   code:"Import Project\n→ GitHub Repository auswählen\n→ Deploy",
+   codeExplanation:"Du wählst das Projekt und startest die Veröffentlichung.",
+   task:"Welchen Dienst verbindest du mit Vercel, um dein Projekt zu importieren?",
+   solution:"GitHub",
+   solutionExplanation:"Vercel kann Projekte direkt aus GitHub importieren.",
+   keywords:["github"]
+  },
+  {
+   title:"index.html verstehen",
+   subtitle:"Die Startseite deiner Webseite",
+   explanation:"index.html ist häufig die Startseite einer einfachen Webseite. Wenn ein Besucher deine Domain öffnet, wird diese Datei oft automatisch geladen.",
+   details:"Bei einem einfachen HTML-Projekt kannst du die index.html direkt im Hauptordner deines GitHub-Repositories speichern.",
+   code:"MeinProjekt/\n  index.html",
+   codeExplanation:"Die Startdatei liegt direkt im Projektordner.",
+   task:"Wie heißt die typische HTML-Startdatei?",
+   solution:"index.html",
+   solutionExplanation:"index.html ist die übliche Startdatei.",
+   keywords:["index.html"]
+  },
+  {
+   title:"Änderungen veröffentlichen",
+   subtitle:"Deine Webseite aktualisieren",
+   explanation:"Wenn du deinen Code auf GitHub änderst und speicherst, kann Vercel automatisch eine neue Version veröffentlichen.",
+   details:"Das funktioniert, wenn dein Projekt mit GitHub verbunden ist und automatische Deployments aktiviert sind.",
+   code:"Code ändern\n→ Commit speichern\n→ Vercel baut neue Version",
+   codeExplanation:"Du musst nicht jedes Mal alles neu hochladen.",
+   task:"Was passiert bei einer Änderung auf GitHub, wenn automatisches Deployment aktiviert ist?",
+   solution:"Vercel veröffentlicht automatisch eine neue Version.",
+   solutionExplanation:"Vercel erkennt die neue Änderung und startet ein neues Deployment.",
+   keywords:["automatisch","neue version","deployment"]
+  },
+  {
+   title:"Deine Webseite testen",
+   subtitle:"Funktioniert alles?",
+   explanation:"Nach dem Deployment bekommst du eine Webadresse. Öffne sie und prüfe, ob Texte, Bilder, Buttons und Layout richtig funktionieren.",
+   details:"Teste deine Webseite auch auf einem Handy. Achte darauf, ob alle Elemente gut sichtbar sind und ob Links funktionieren.",
+   code:"Desktop testen\nHandy testen\nLinks testen\nButtons testen",
+   codeExplanation:"Eine kurze Checkliste hilft, Fehler zu entdecken.",
+   task:"Nenne eine Sache, die du nach dem Veröffentlichen testen solltest.",
+   solution:"Zum Beispiel Buttons, Links oder die Darstellung auf dem Handy.",
+   solutionExplanation:"Alle wichtigen Funktionen sollten nach dem Deployment geprüft werden.",
+   keywords:["button","link","handy","darstellung","testen"]
+  }
+ ]
+}
+];
+
+let state = JSON.parse(localStorage.getItem("codexState") || '{"xp":0,"done":[],"knowledge":"Anfänger","username":"","quizDone":0}');
+let currentCourse = "html";
+let currentLesson = 0;
+let quizIndex = 0;
+let quizAnswered = false;
+
+function saveState(){
+ localStorage.setItem("codexState",JSON.stringify(state));
+ updateStats();
+}
+
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(page) page.classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(button) button.classList.add("active");
+ window.scrollTo(0,0);
+ if(id==="progress") renderProgress();
+ if(id==="courses") renderCourses();
+}
+
+function updateStats(){
+ const total=courses.reduce((n,c)=>n+c.lessons.length,0);
+ const done=state.done.length;
+ const percent=Math.round(done/total*100);
+ const level=Math.floor(state.xp/100)+1;
+
+ document.getElementById("xp").textContent=state.xp;
+ document.getElementById("sideXP").textContent=state.xp;
+ document.getElementById("completed").textContent=done;
+ document.getElementById("percent").textContent=percent;
+ document.getElementById("level").textContent=level;
+ document.getElementById("progressXP").textContent=state.xp;
+ document.getElementById("progressLevel").textContent=level;
+ document.getElementById("progressLessons").textContent=done;
+ document.getElementById("mainProgress").style.width=percent+"%";
+ document.getElementById("sideProgress").style.width=percent+"%";
+ document.getElementById("profileLevel").textContent=state.knowledge;
+}
+
+function renderCourses(){
+ const html=courses.map(c=>{
+  const done=c.lessons.filter((l,i)=>state.done.includes(c.id+"-"+i)).length;
+  const percent=Math.round(done/c.lessons.length*100);
+  return `<div class="card course-card" onclick="openCourse('${c.id}')">
+   <div class="course-icon">${c.icon}</div>
+   <h2>${c.title}</h2>
+   <p>${c.description}</p>
+   <span class="tag">${c.level}</span>
+   <div class="progress"><div style="width:${percent}%"></div></div>
+   <small class="muted">${done} von ${c.lessons.length} Lektionen abgeschlossen</small>
+  </div>`;
+ }).join("");
+ document.getElementById("courseGrid").innerHTML=html;
+ document.getElementById("dashboardCourses").innerHTML=html;
+}
+
+function openCourse(id){
+ currentCourse=id;
+ const c=courses.find(x=>x.id===id);
+ document.getElementById("courseTitle").textContent=c.icon+" "+c.title;
+ document.getElementById("courseDescription").textContent=c.description;
+ document.getElementById("lessonList").innerHTML=c.lessons.map((l,i)=>{
+  const done=state.done.includes(id+"-"+i);
+  return `<div class="lesson-item ${done?'done':''}" onclick="openLesson('${id}',${i})">
+   <div><strong>${i+1}. ${l.title}</strong><br><small>${l.subtitle}</small></div>
+   <span>${done?'✓':'→'}</span>
+  </div>`;
+ }).join("");
+ showPage("courseDetail");
+}
+
+function openLesson(id,index){
+ currentCourse=id;
+ currentLesson=index;
+ const c=courses.find(x=>x.id===id);
+ const l=c.lessons[index];
+
+ document.getElementById("lessonTag").textContent=c.title;
+ document.getElementById("lessonTitle").textContent=l.title;
+ document.getElementById("lessonSubtitle").textContent=l.subtitle;
+ document.getElementById("lessonExplanation").textContent=l.explanation;
+ document.getElementById("lessonDetails").textContent=l.details;
+ document.getElementById("lessonCode").textContent=l.code;
+ document.getElementById("lessonCodeExplanation").textContent=l.codeExplanation;
+ document.getElementById("lessonTask").textContent=l.task;
+ document.getElementById("lessonInput").value="";
+ document.getElementById("lessonFeedback").className="feedback";
+ document.getElementById("lessonFeedback").textContent="";
+ document.getElementById("lessonSolution").style.display="none";
+ showPage("lessonPage");
+}
+
+function backToCourse(){
+ openCourse(currentCourse);
+}
+
+function checkLesson(){
+ const c=courses.find(x=>x.id===currentCourse);
+ const l=c.lessons[currentLesson];
+ const answer=document.getElementById("lessonInput").value.toLowerCase();
+ const feedback=document.getElementById("lessonFeedback");
+
+ const found=l.keywords.every(k=>answer.includes(k.toLowerCase()));
+ feedback.className="feedback "+(found?"good":"bad");
+
+ if(found){
+  feedback.textContent="Richtig! Sehr gut. Du hast die wichtigen Bestandteile deiner Lösung verwendet.";
+ }else{
+  feedback.textContent="Noch nicht ganz. Prüfe die Aufgabe und achte auf die wichtigen Begriffe. Du kannst die Erklärung noch einmal lesen.";
+ }
+}
+
+function showSolution(){
+ const c=courses.find(x=>x.id===currentCourse);
+ const l=c.lessons[currentLesson];
+ document.getElementById("lessonSolution").style.display="block";
+ document.getElementById("solutionCode").textContent=l.solution;
+ document.getElementById("solutionExplanation").textContent=l.solutionExplanation;
+}
+
+function completeLesson(){
+ const key=currentCourse+"-"+currentLesson;
+ if(!state.done.includes(key)){
+  state.done.push(key);
+  state.xp+=25;
+  saveState();
+  alert("Lektion abgeschlossen! +25 XP ⭐");
+ }else{
+  alert("Diese Lektion hast du bereits abgeschlossen.");
+ }
+ openCourse(currentCourse);
+}
+
+function runCode(){
+ const html=document.getElementById("editorHTML").value;
+ const css=document.getElementById("editorCSS").value;
+ const js=document.getElementById("editorJS").value;
+
+ const safeJS=js.replace(/<\/script/gi,"<\\/script");
+ const page=`<!DOCTYPE html>
+ <html>
+ <head><style>${css}</style></head>
+ <body>${html}
+ <script>
+ try {
+ ${safeJS}
+ } catch(e) {
+ document.body.innerHTML += '<pre style="color:red">JavaScript-Fehler: '+e.message+'</pre>';
+ }
+ <\/script>
+ </body></html>`;
+
+ document.getElementById("preview").srcdoc=page;
+}
+
+function resetCode(){
+ document.getElementById("editorHTML").value='<h1>Hallo Welt!</h1>\n<p>Ich lerne programmieren.</p>\n<button onclick="alert(\\'Du hast es geschafft!\\')">Klick mich</button>';
+ document.getElementById("editorCSS").value='body {\n  font-family: Arial;\n  background: #eaf2ff;\n  text-align: center;\n  padding: 40px;\n}\nh1 {\n  color: royalblue;\n}';
+ document.getElementById("editorJS").value='console.log("Hallo CODEX!");';
+ runCode();
+}
+
+const questions=[
+ {q:"Wofür wird HTML verwendet?",a:["Für die Struktur einer Webseite","Für die Stromversorgung","Nur für Bilder"],correct:0,why:"HTML beschreibt die Inhalte und Struktur einer Webseite."},
+ {q:"Was macht CSS?",a:["Es speichert Dateien","Es gestaltet Webseiten","Es verschickt E-Mails"],correct:1,why:"CSS ist für das Design zuständig."},
+ {q:"Welche Sprache macht Webseiten interaktiv?",a:["JavaScript","Markdown","README"],correct:0,why:"JavaScript sorgt für interaktive Funktionen."},
+ {q:"Wie heißt die typische HTML-Startdatei?",a:["start.txt","index.html","home.exe"],correct:1,why:"index.html ist die übliche Startdatei."},
+ {q:"Was ist ein Repository?",a:["Ein Projektordner bei GitHub","Ein Bildformat","Ein Browser"],correct:0,why:"Ein Repository enthält deine Projektdateien."},
+ {q:"Was bedeutet Deployment?",a:["Code löschen","Webseite veröffentlichen","Text markieren"],correct:1,why:"Deployment bedeutet, eine Anwendung bereitzustellen."},
+ {q:"Was bedeutet CSS?",a:["Computer Style System","Cascading Style Sheets","Creative Script Setup"],correct:1,why:"CSS steht für Cascading Style Sheets."},
+ {q:"Mit welchem HTML-Tag erstellst du einen Absatz?",a:["<p>","<img>","<button>"],correct:0,why:"p steht für paragraph, also Absatz."},
+ {q:"Wie erstellst du eine Variable in JavaScript?",a:["let","color","href"],correct:0,why:"Mit let kannst du eine Variable deklarieren."},
+ {q:"Was macht console.log()?",a:["Zeigt eine Ausgabe in der Konsole","Ändert die Hintergrundfarbe","Erstellt einen Link"],correct:0,why:"console.log gibt Informationen in der Entwicklerkonsole aus."},
+ {q:"Welches CSS-Attribut ändert die Textfarbe?",a:["font-size","color","padding"],correct:1,why:"color bestimmt die Textfarbe."},
+ {q:"Wofür steht href?",a:["Für die Link-Adresse","Für die Bildgröße","Für die Schriftart"],correct:0,why:"href enthält das Ziel eines Links."},
+ {q:"Was ist ein Commit?",a:["Eine gespeicherte Änderung","Ein HTML-Tag","Ein Browser"],correct:0,why:"Ein Commit speichert einen Stand deines Projekts."},
+ {q:"Welche Plattform kann Webseiten veröffentlichen?",a:["Vercel","Taschenrechner","Paint"],correct:0,why:"Vercel kann Webprojekte bereitstellen."},
+ {q:"Was macht border-radius?",a:["Rundet Ecken ab","Ändert die Schriftfarbe","Löscht Elemente"],correct:0,why:"border-radius rundet die Ecken eines Elements ab."}
+];
+
+function loadQuiz(){
+ quizAnswered=false;
+ const q=questions[quizIndex];
+ document.getElementById("quizNumber").textContent="Frage "+(quizIndex+1)+" von "+questions.length;
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("quizFeedback").className="feedback";
+ document.getElementById("quizFeedback").textContent="";
+ document.getElementById("nextQuestion").style.display="none";
+
+ document.getElementById("answers").innerHTML=q.a.map((a,i)=>
+  `<div class="answer" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${a}</div>`
+ ).join("");
+}
+
+function answerQuiz(index){
+ if(quizAnswered)return;
+ quizAnswered=true;
+ const q=questions[quizIndex];
+ const items=document.querySelectorAll(".answer");
+ items[index].classList.add("selected");
+ const feedback=document.getElementById("quizFeedback");
+
+ if(index===q.correct){
+  feedback.className="feedback good";
+  feedback.textContent="Richtig! "+q.why;
+  state.xp+=10;
+  state.quizDone++;
+  saveState();
+ }else{
+  feedback.className="feedback bad";
+  feedback.textContent="Leider falsch. "+q.why;
+ }
+ document.getElementById("nextQuestion").style.display="inline-block";
+ document.getElementById("nextQuestion").textContent=quizIndex===questions.length-1?"Quiz beenden":"Nächste Frage →";
+}
+
+function nextQuiz(){
+ quizIndex++;
+ if(quizIndex>=questions.length){
+  quizIndex=0;
+  alert("Quiz beendet! Du hast es geschafft. 🎉");
+  showPage("dashboard");
+  return;
+ }
+ loadQuiz();
+}
+
+function renderProgress(){
+ const total=courses.reduce((n,c)=>n+c.lessons.length,0);
+ document.getElementById("badges").innerHTML=`
+  <span class="badge">🌱 Erster Schritt ${state.done.length>=1?'✓':'🔒'}</span>
+  <span class="badge">📚 5 Lektionen ${state.done.length>=5?'✓':'🔒'}</span>
+  <span class="badge">🏆 10 Lektionen ${state.done.length>=10?'✓':'🔒'}</span>
+  <span class="badge">🚀 20 Lektionen ${state.done.length>=20?'✓':'🔒'}</span>
+  <span class="badge">💎 100 XP ${state.xp>=100?'✓':'🔒'}</span>
+ `;
+ document.getElementById("courseProgress").innerHTML=courses.map(c=>{
+  const done=c.lessons.filter((l,i)=>state.done.includes(c.id+"-"+i)).length;
+  const pct=Math.round(done/c.lessons.length*100);
+  return `<div style="margin:18px 0">
+   <strong>${c.icon} ${c.title}</strong>
+   <div class="progress"><div style="width:${pct}%"></div></div>
+   <small class="muted">${done}/${c.lessons.length} Lektionen</small>
+  </div>`;
+ }).join("");
+}
+
+function saveSettings(){
+ state.knowledge=document.getElementById("knowledge").value;
+ state.username=document.getElementById("username").value;
+ saveState();
+ alert("Einstellungen gespeichert!");
+}
+
+function resetProgress(){
+ if(confirm("Möchtest du wirklich deinen gesamten Fortschritt löschen?")){
+  state={xp:0,done:[],knowledge:"Anfänger",username:"",quizDone:0};
+  saveState();
+  location.reload();
+ }
+}
+
+function init(){
+ document.getElementById("knowledge").value=state.knowledge;
+ document.getElementById("username").value=state.username||"";
+ updateStats();
+ renderCourses();
+ loadQuiz();
+ runCode();
+}
+
+init();
+</script>
+</body>
+</html>
